@@ -61,7 +61,7 @@ module RailsBestPractices
             action_name = first_argument.hash_value('state').to_s
             call_method(action_name, current_class_name)
           end
-        when 'around_filter', 'around_action'
+        when 'around_filter', /\A(?:append_|prepend_)?(?:before|after|around)_action\z/
           node.arguments.all.each { |argument| mark_used(argument) }
         when 'layout'
           first_argument = node.arguments.all.first
