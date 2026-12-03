@@ -13,6 +13,38 @@ module RailsBestPractices
       end
 
       context 'private/protected' do
+        [
+          'before_action :load_post, prepend: true',
+          'before_action(:load_post)',
+          'after_action(:load_post)',
+          'prepend_before_action :load_post',
+          'prepend_after_action(:load_post)',
+          'prepend_around_action :load_post',
+          'append_before_action(:load_post)',
+          'append_after_action :load_post',
+          'append_around_action(:load_post)'
+        ].each do |declaration|
+          it "recognizes the callback in #{declaration}" do
+            content = <<-EOF
+            class PostsController < ApplicationController
+              #{declaration}
+              skip_before_action :unused, raise: false
+
+              private
+
+              def load_post; end
+              def unused; end
+            end
+            EOF
+            runner.prepare('app/controllers/posts_controller.rb', content)
+            runner.review('app/controllers/posts_controller.rb', content)
+            runner.after_review
+            expect(runner.errors.map(&:to_s)).to eq([
+              'app/controllers/posts_controller.rb:8 - remove unused methods (PostsController#unused)'
+            ])
+          end
+        end
+
         it 'removes unused methods' do
           content = <<-EOF
           RailsBestPracticesCom::Application.routes.draw do
