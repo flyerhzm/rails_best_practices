@@ -1,8 +1,8 @@
 # Next Release
 
-## 1.24.0 (2026-12-04)
+## 1.25.0 (2026-12-04)
 
-* Migrate from Ripper/sexp_processor to Prism (code_analyzer 0.6.0)
+* Migrate from Ripper/sexp_processor to Prism (code_analyzer 0.7.0)
 * Rename node API: `Sexp` is now `CodeAnalyzer::Node`, `sexp_type` is now `node_type`
 * Remove `CodeAnalyzer::Nil`, missing nodes and lookups return nil
 * Require Ruby >= 3.3
