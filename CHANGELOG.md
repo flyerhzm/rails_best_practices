@@ -1,5 +1,9 @@
 # Next Release
 
+## 1.23.5 (2026-12-04)
+
+* Recognize Rails action callbacks as used controller methods
+
 ## 1.23.4 (2026-04-23)
 
 * Fix Haml 6+ template compilation in Runner (Temple Engine#call)

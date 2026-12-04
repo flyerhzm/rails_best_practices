@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module RailsBestPractices
-  VERSION = '1.23.4'
+  VERSION = '1.23.5'
 end
