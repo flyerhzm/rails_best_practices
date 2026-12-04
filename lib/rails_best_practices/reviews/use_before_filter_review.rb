@@ -32,11 +32,11 @@ module RailsBestPractices
         @first_sentences = {}
 
         node.body.statements.each do |statement_node|
-          var_ref_or_vcall_included = %i[var_ref vcall].include?(statement_node.sexp_type)
+          var_ref_or_vcall_included = %i[var_ref vcall].include?(statement_node.node_type)
           private_or_protected_included = %w[protected private].include?(statement_node.to_s)
           break if var_ref_or_vcall_included && private_or_protected_included
 
-          remember_first_sentence(statement_node) if statement_node.sexp_type == :def
+          remember_first_sentence(statement_node) if statement_node.node_type == :def
         end
         @first_sentences.each do |_first_sentence, def_nodes|
           next unless def_nodes.size > @customize_count
@@ -55,7 +55,7 @@ module RailsBestPractices
         return unless first_sentence
 
         first_sentence = first_sentence.remove_line_and_column
-        unless first_sentence == s(:nil)
+        unless first_sentence.node_type == :nil
           @first_sentences[first_sentence] ||= []
           @first_sentences[first_sentence] << node
         end

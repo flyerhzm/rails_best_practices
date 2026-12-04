@@ -22,11 +22,11 @@ module RailsBestPractices
       protected
 
       def no_parentheses_around_parameters?(def_node)
-        def_node[2][0] != :parent
+        !def_node.parameters.parenthesized?
       end
 
       def has_parameters?(def_node)
-        def_node[2][0] == :params && !def_node[2][1..-1].compact.empty?
+        def_node.parameters.present?
       end
     end
   end

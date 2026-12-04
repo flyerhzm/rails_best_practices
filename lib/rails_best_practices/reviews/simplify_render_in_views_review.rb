@@ -24,7 +24,7 @@ module RailsBestPractices
       add_callback :start_command do |node|
         if node.message.to_s == 'render'
           hash_node = node.arguments.all.first
-          if hash_node && hash_node.sexp_type == :bare_assoc_hash && include_partial?(hash_node) &&
+          if hash_node && hash_node.node_type == :bare_assoc_hash && include_partial?(hash_node) &&
                valid_hash?(hash_node)
             add_error 'simplify render in views'
           end

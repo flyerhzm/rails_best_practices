@@ -25,7 +25,7 @@ module RailsBestPractices
       protected
 
       def empty_body?(module_node)
-        s(:bodystmt, s(:stmts_add, s(:stmts_new), s(:void_stmt)), nil, nil, nil) == module_node.body
+        module_node.body.statements.empty?
       end
     end
   end

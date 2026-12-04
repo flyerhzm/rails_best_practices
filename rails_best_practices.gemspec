@@ -19,11 +19,11 @@ Gem::Specification.new do |spec|
   }
   spec.license     = 'MIT'
 
-  spec.required_ruby_version = '>= 2.3.0'
+  spec.required_ruby_version = '>= 3.3.0'
   spec.required_rubygems_version = '>= 1.3.6'
 
   spec.add_runtime_dependency('activesupport')
-  spec.add_runtime_dependency('code_analyzer', '~> 0.5.5')
+  spec.add_runtime_dependency('code_analyzer', '~> 0.6.0')
   spec.add_runtime_dependency('erubis')
   spec.add_runtime_dependency('i18n')
   spec.add_runtime_dependency('json')

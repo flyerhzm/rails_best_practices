@@ -55,7 +55,7 @@ module RailsBestPractices
         if node.message.to_s =~ /^after_|^before_/
           node.arguments.all.each do |argument|
             # ignore callback like after_create Comment.new
-            @callbacks << argument.to_s if argument.sexp_type == :symbol_literal
+            @callbacks << argument.to_s if argument.node_type == :symbol_literal
           end
         end
       end
@@ -71,10 +71,10 @@ module RailsBestPractices
       # and the receiver of the call node is with receiver node who exists in @callbacks,
       # then the call node is actionmailer deliver call.
       def deliver_mailer?(node)
-        node.grep_nodes(sexp_type: :call) do |child_node|
+        node.grep_nodes(node_type: :call) do |child_node|
           if child_node.message.to_s == 'deliver'
-            if child_node.receiver.sexp_type == :method_add_arg &&
-                 mailers.include?(child_node.receiver[1].receiver.to_s)
+            if child_node.receiver.node_type == :method_add_arg &&
+                 mailers.include?(child_node.receiver.children.first.receiver.to_s)
               return true
             end
           end

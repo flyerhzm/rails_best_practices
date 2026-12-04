@@ -62,9 +62,11 @@ module RailsBestPractices
       # if so, it is the needless deep nesting.
       def recursively_check(node)
         shallow = @shallow_nodes.include? node
+        inner_call = node.children.first
 
-        if %i[command_call command].include?(node[1].sexp_type) && %w[resources resource].include?(node[1].message.to_s)
-          hash_node = node[1].arguments.grep_node(sexp_type: :bare_assoc_hash)
+        if inner_call && %i[command_call command].include?(inner_call.node_type) &&
+             %w[resources resource].include?(inner_call.message.to_s)
+          hash_node = inner_call.arguments.grep_node(node_type: :bare_assoc_hash)
           shallow ||= (hash_node && hash_node.hash_value('shallow').to_s == 'true')
           @counter += 1
           node.block_node.statements.each do |stmt_node|
@@ -72,7 +74,7 @@ module RailsBestPractices
             recursively_check(stmt_node)
           end
           @counter -= 1
-        elsif %i[command_call command].include?(node.sexp_type) && %w[resources resource].include?(node.message.to_s)
+        elsif %i[command_call command].include?(node.node_type) && %w[resources resource].include?(node.message.to_s)
           add_error "needless deep nesting (nested_count > #{@nested_count})", @file, node.line_number if @counter >=
             @nested_count && !@shallow_nodes.include?(node)
         end

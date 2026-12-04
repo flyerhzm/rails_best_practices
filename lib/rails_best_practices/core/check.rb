@@ -2,7 +2,7 @@
 
 module RailsBestPractices
   module Core
-    # A Check class that takes charge of checking the sexp.
+    # A Check class that takes charge of checking the ruby nodes.
 
     class Check < CodeAnalyzer::Checker
       ALL_FILES = /.*/.freeze
@@ -248,7 +248,7 @@ module RailsBestPractices
               else
                 mark_used(node.message)
                 last_argument = node.arguments.all.last
-                if last_argument.present? && last_argument.sexp_type == :bare_assoc_hash
+                if last_argument.present? && last_argument.node_type == :bare_assoc_hash
                   last_argument.hash_values.each { |argument_value| mark_used(argument_value) }
                 end
               end
@@ -284,7 +284,7 @@ module RailsBestPractices
               when 'try'
                 mark_used(node.arguments.all.first)
               when 'send'
-                if %i[symbol_literal string_literal].include?(node.arguments.all.first.sexp_type)
+                if %i[symbol_literal string_literal].include?(node.arguments.all.first.node_type)
                   mark_used(node.arguments.all.first)
                 end
               else
@@ -299,9 +299,9 @@ module RailsBestPractices
 
               if method_node.is_a?(String)
                 method_name = method_node
-              elsif method_node.sexp_type == :bare_assoc_hash
+              elsif method_node.node_type == :bare_assoc_hash
                 method_node.hash_values.each { |value_node| mark_used(value_node) }
-              elsif method_node.sexp_type == :array
+              elsif method_node.node_type == :array
                 method_node.array_values.each { |value_node| mark_used(value_node) }
               else
                 method_name = method_node.to_s

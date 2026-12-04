@@ -35,7 +35,7 @@ module RailsBestPractices
       add_callback :start_def do |node|
         @assignments = {}
         node.recursive_children do |child|
-          case child.sexp_type
+          case child.node_type
           when :assign
             assign(child)
           when :call
@@ -51,9 +51,9 @@ module RailsBestPractices
       def assign(node)
         left_value = node.left_value
         right_value = node.right_value
-        return unless left_value.sexp_type == :field && right_value.sexp_type == :call
+        return unless left_value.node_type == :field && right_value.node_type == :call
 
-        aref_node = right_value.grep_node(sexp_type: :aref)
+        aref_node = right_value.grep_node(node_type: :aref)
         if aref_node
           assignments(left_value.receiver.to_s) << { message: left_value.message.to_s, arguments: aref_node.to_s }
         end

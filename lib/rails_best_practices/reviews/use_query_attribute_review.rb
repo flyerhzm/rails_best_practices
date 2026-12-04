@@ -34,13 +34,7 @@ module RailsBestPractices
       #
       # then the call node can use query attribute instead.
       add_callback :start_if, :start_unless, :start_elsif, :start_ifop, :start_if_mod, :start_unless_mod do |node|
-        all_conditions =
-          if node.conditional_statement == node.conditional_statement.all_conditions
-            [node.conditional_statement]
-          else
-            node.conditional_statement.all_conditions
-          end
-        all_conditions.each do |condition_node|
+        node.conditional_statement.all_conditions.each do |condition_node|
           next unless query_attribute_node = query_attribute_node(condition_node)
 
           receiver_node = query_attribute_node.receiver
@@ -55,15 +49,7 @@ module RailsBestPractices
       # recursively check conditional statement nodes to see if there is a call node that may be
       # possible query attribute.
       def query_attribute_node(conditional_statement_node)
-        case conditional_statement_node.sexp_type
-        when :and, :or
-          node =
-            query_attribute_node(conditional_statement_node[1]) || query_attribute_node(conditional_statement_node[2])
-          node.file = conditional_statement_code.file
-          return node
-        when :not
-          node = query_attribute_node(conditional_statement_node[1])
-          node.file = conditional_statement_node.file
+        case conditional_statement_node.node_type
         when :call
           return conditional_statement_node if possible_query_attribute?(conditional_statement_node)
         when :binary
@@ -84,7 +70,7 @@ module RailsBestPractices
       #
       # the node that may use query attribute.
       def possible_query_attribute?(node)
-        return false unless node.receiver.sexp_type == :call
+        return false unless node.receiver.node_type == :call
 
         variable_node = variable(node)
         message_node = node.grep_node(receiver: variable_node.to_s).message
@@ -111,8 +97,10 @@ module RailsBestPractices
 
       # check if the node is with node type :binary, node message :== and node argument is empty string.
       def compare_with_empty_string?(node)
-        node.sexp_type == :binary && ['==', '!='].include?(node.message.to_s) &&
-          s(:string_literal, s(:string_content)) == node.argument
+        return false unless node.node_type == :binary && ['==', '!='].include?(node.message.to_s)
+
+        argument = node.argument
+        argument.node_type == :string_literal && !argument.interpolated? && argument.to_s.empty?
       end
     end
   end

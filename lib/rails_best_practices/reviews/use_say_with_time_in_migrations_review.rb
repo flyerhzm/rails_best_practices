@@ -29,17 +29,17 @@ module RailsBestPractices
       # then such method call should be wrapped by say or say_with_time
       add_callback :start_defs do |node|
         node.body.statements.each do |child_node|
-          next if child_node.grep_nodes_count(sexp_type: %i[fcall command], message: WITH_SAY_METHODS) > 0
+          next if child_node.grep_nodes_count(node_type: %i[fcall command], message: WITH_SAY_METHODS) > 0
 
           receiver_node =
-            if child_node.sexp_type == :method_add_block
-              child_node[1]
-            elsif child_node.sexp_type == :method_add_arg
-              child_node[1]
+            if child_node.node_type == :method_add_block
+              child_node.children.first
+            elsif child_node.node_type == :method_add_arg
+              child_node.children.first
             else
               child_node
             end
-          if receiver_node.sexp_type == :call
+          if receiver_node.node_type == :call
             add_error('use say with time in migrations', node.file, child_node.line_number)
           end
         end

@@ -36,8 +36,8 @@ module RailsBestPractices
       # and any of its arguments is a hash,
       # then it is a finder.
       def finder?(node)
-        FINDERS.include?(node[1].message.to_s) && node[1].sexp_type == :call &&
-          node.arguments.grep_nodes_count(sexp_type: :bare_assoc_hash) > 0
+        FINDERS.include?(node.children.first.message.to_s) && node.children.first.node_type == :call &&
+          node.arguments.grep_nodes_count(node_type: :bare_assoc_hash) > 0
       end
     end
   end

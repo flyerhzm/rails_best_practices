@@ -1,5 +1,12 @@
 # Next Release
 
+## 1.24.0 (2026-12-04)
+
+* Migrate from Ripper/sexp_processor to Prism (code_analyzer 0.6.0)
+* Rename node API: `Sexp` is now `CodeAnalyzer::Node`, `sexp_type` is now `node_type`
+* Require Ruby >= 3.3
+* Parse inline disable comments with Prism
+
 ## 1.23.5 (2026-12-04)
 
 * Recognize Rails action callbacks as used controller methods

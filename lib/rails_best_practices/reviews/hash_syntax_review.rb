@@ -6,7 +6,7 @@ module RailsBestPractices
     #
     # Review process:
     #   check hash nodes in all files,
-    #   if the sexp type of hash key nodes is not :@lable,
+    #   if the node type of hash key nodes is not :@label,
     #   then the hash is ruby 1.8 style.
     class HashSyntaxReview < Review
       interesting_nodes :hash, :bare_assoc_hash
@@ -25,15 +25,15 @@ module RailsBestPractices
 
       # check if hash node is empty.
       def empty_hash?(node)
-        s(:hash, nil) == node || s(:bare_assoc_hash, nil) == node
+        node.hash_size.zero?
       end
 
       # check if hash key/value pairs are ruby 1.8 style.
       def hash_is_18?(node)
-        pair_nodes = node.sexp_type == :hash ? node[1][1] : node[1]
-        return false if pair_nodes.blank?
+        pair_nodes = node.children
+        return false if pair_nodes.empty?
 
-        pair_nodes.any? { |pair_node| pair_node[1].sexp_type == :symbol_literal }
+        pair_nodes.any? { |pair_node| pair_node.node_type == :assoc_new && pair_node.key_node.node_type == :symbol_literal }
       end
 
       # check if the hash keys are valid to be converted to ruby 1.9

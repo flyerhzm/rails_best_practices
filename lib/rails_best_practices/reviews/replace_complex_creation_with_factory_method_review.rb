@@ -35,9 +35,9 @@ module RailsBestPractices
       # then these attribute assignments are complex creation, should be replaced with factory method.
       add_callback :start_def do |node|
         node.recursive_children do |child_node|
-          case child_node.sexp_type
+          case child_node.node_type
           when :assign
-            if child_node.receiver[2].to_s == '.'
+            if child_node.receiver.node_type == :field
               remember_variable_use_count(child_node)
             end
           when :call

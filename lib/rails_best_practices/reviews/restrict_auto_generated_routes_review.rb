@@ -90,7 +90,8 @@ module RailsBestPractices
       end
 
       def check_method_add_block?(node)
-        node[1].sexp_type == :command || (node[1].sexp_type == :command_call && node.receiver.to_s != 'map')
+        node.children.first.node_type == :command ||
+          (node.children.first.node_type == :command_call && node.receiver.to_s != 'map')
       end
 
       private
@@ -169,14 +170,14 @@ module RailsBestPractices
       end
 
       def module_option(node)
-        option_node = node.arguments[1].last
-        if option_node && option_node.sexp_type == :bare_assoc_hash && hash_key_exist?(option_node, 'module')
+        option_node = node.arguments.all.last
+        if option_node && option_node.node_type == :bare_assoc_hash && hash_key_exist?(option_node, 'module')
           option_node.hash_value('module').to_s
         end
       end
 
       def option_with_hash(node)
-        node.arguments.all.size > 1 && node.arguments.all[1].sexp_type == :bare_assoc_hash
+        node.arguments.all.size > 1 && node.arguments.all[1].node_type == :bare_assoc_hash
       end
 
       def hash_key_exist?(node, key)

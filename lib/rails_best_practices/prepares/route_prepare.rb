@@ -27,20 +27,20 @@ module RailsBestPractices
           first_argument = node.arguments.all.first
           second_argument = node.arguments.all[1]
           if @controller_names.last
-            if first_argument.sexp_type == :bare_assoc_hash
+            if first_argument.node_type == :bare_assoc_hash
               action_names = [first_argument.hash_values.first.to_s]
-            elsif first_argument.sexp_type == :array
+            elsif first_argument.node_type == :array
               action_names = first_argument.array_values.map(&:to_s)
-            elsif second_argument.try(:sexp_type) == :bare_assoc_hash && second_argument.hash_value('to').present?
-              if second_argument.hash_value('to').sexp_type == :string_literal
+            elsif second_argument.try(:node_type) == :bare_assoc_hash && second_argument.hash_value('to').present?
+              if second_argument.hash_value('to').node_type == :string_literal
                 controller_name, action_name = second_argument.hash_value('to').to_s.split('#')
                 action_names = [action_name]
               else
                 action_names = [second_argument.hash_value('to').to_s]
               end
-            elsif first_argument.sexp_type == :symbol_literal && second_argument.try(:sexp_type) &&
-                  second_argument.sexp_type == :symbol_literal
-              action_names = node.arguments.all.select { |arg| arg.sexp_type == :symbol_literal }.map(&:to_s)
+            elsif first_argument.node_type == :symbol_literal && second_argument.try(:node_type) &&
+                  second_argument.node_type == :symbol_literal
+              action_names = node.arguments.all.select { |arg| arg.node_type == :symbol_literal }.map(&:to_s)
             else
               action_names = [first_argument.to_s]
             end
@@ -48,18 +48,18 @@ module RailsBestPractices
               @routes.add_route(current_namespaces, current_controller_name, action_name)
             end
           else
-            if first_argument.sexp_type == :bare_assoc_hash
+            if first_argument.node_type == :bare_assoc_hash
               route_node = first_argument.hash_values.first
               # do not parse redirect block
-              if route_node.sexp_type != :method_add_arg
+              if route_node.node_type != :method_add_arg
                 controller_name, action_name = route_node.to_s.split('#')
                 @routes.add_route(current_namespaces, controller_name.underscore, action_name)
               end
-            elsif first_argument.sexp_type == :array
+            elsif first_argument.node_type == :array
               first_argument.array_values.map(&:to_s).each do |action_node|
                 @routes.add_route(current_namespaces, controller_name, action_node.to_s)
               end
-            elsif second_argument.try(:sexp_type) == :bare_assoc_hash
+            elsif second_argument.try(:node_type) == :bare_assoc_hash
               if second_argument.hash_value('to').present?
                 controller_name, action_name = second_argument.hash_value('to').to_s.split('#')
               else
@@ -74,10 +74,10 @@ module RailsBestPractices
           end
         when 'match'
           options = node.arguments.all.last
-          case options.sexp_type
+          case options.node_type
           when :bare_assoc_hash
             if options.hash_value('controller').present?
-              return if options.hash_value('controller').sexp_type == :regexp_literal
+              return if options.hash_value('controller').node_type == :regexp_literal
 
               controller_name = options.hash_value('controller').to_s
               action_name = options.hash_value('action').present? ? options.hash_value('action').to_s : '*'
@@ -85,7 +85,7 @@ module RailsBestPractices
             else
               route_node =
                 options.hash_values.find do |value_node|
-                  value_node.sexp_type == :string_literal && value_node.to_s.include?('#')
+                  value_node.node_type == :string_literal && value_node.to_s.include?('#')
                 end
               if route_node.present?
                 controller_name, action_name = route_node.to_s.split('#')
@@ -101,11 +101,11 @@ module RailsBestPractices
           end
         when 'root'
           options = node.arguments.all.last
-          case options.sexp_type
+          case options.node_type
           when :bare_assoc_hash
             route_node =
               options.hash_values.find do |value_node|
-                value_node.sexp_type == :string_literal && value_node.to_s.include?('#')
+                value_node.node_type == :string_literal && value_node.to_s.include?('#')
               end
             if route_node.present?
               controller_name, action_name = route_node.to_s.split('#')
@@ -158,7 +158,7 @@ module RailsBestPractices
             end
         when 'with_options'
           argument = node.arguments.all.last
-          if argument.sexp_type == :bare_assoc_hash && argument.hash_value('controller').present?
+          if argument.node_type == :bare_assoc_hash && argument.hash_value('controller').present?
             @controller_name = [:with_option, argument.hash_value('controller').to_s]
           end
         else
@@ -193,7 +193,7 @@ module RailsBestPractices
       %i[resources resource].each do |route_name|
         class_eval <<-EOF
         def add_#{route_name}_routes(node)
-          resource_names = node.arguments.all.select { |argument| :symbol_literal == argument.sexp_type }
+          resource_names = node.arguments.all.select { |argument| :symbol_literal == argument.node_type }
           resource_names.each do |resource_name|
             @controller_name = [:#{route_name}, node.arguments.all.first.to_s]
             options = node.arguments.all.last
@@ -216,7 +216,7 @@ module RailsBestPractices
 
             member_routes = options.hash_value("member")
             if member_routes.present?
-              action_names = :array == member_routes.sexp_type ? member_routes.to_object : member_routes.hash_keys
+              action_names = :array == member_routes.node_type ? member_routes.to_object : member_routes.hash_keys
               action_names.each do |action_name|
                 @routes.add_route(current_namespaces, current_controller_name, action_name)
               end
@@ -224,7 +224,7 @@ module RailsBestPractices
 
             collection_routes = options.hash_value("collection")
             if collection_routes.present?
-              action_names = :array == collection_routes.sexp_type ? collection_routes.to_object : collection_routes.hash_keys
+              action_names = :array == collection_routes.node_type ? collection_routes.to_object : collection_routes.hash_keys
               action_names.each do |action_name|
                 @routes.add_route(current_namespaces, current_controller_name, action_name)
               end

@@ -12,8 +12,8 @@ module RailsBestPractices
       end
 
       def check(filename, content)
-        comments = CommentRipper.new(content).tap(&:parse).comments
-        comments.each do |_sexp_type, statement, (line_number, _column)|
+        comments = CommentParser.new(content).comments
+        comments.each do |_node_type, statement, (line_number, _column)|
           add_as_disable_errors(filename, statement, line_number)
         end
       end

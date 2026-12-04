@@ -60,7 +60,7 @@ module RailsBestPractices
           if node.arguments.all.first.to_s == 'all'
             @actions = DEFAULT_ACTIONS
             option_argument = node.arguments.all[1]
-            if option_argument && option_argument.sexp_type == :bare_assoc_hash && option_argument.hash_value('except')
+            if option_argument && option_argument.node_type == :bare_assoc_hash && option_argument.hash_value('except')
               @actions -= option_argument.hash_value('except').to_object
             end
           else

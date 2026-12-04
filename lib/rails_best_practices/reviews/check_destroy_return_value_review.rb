@@ -33,7 +33,7 @@ module RailsBestPractices
 
       # Consider anything used in an expression like "A or B" as used
       add_callback :start_binary do |node|
-        if %w[&& || and or].include?(node[2].to_s)
+        if %w[&& || and or].include?(node.operator.to_s)
           all_conditions = node.all_conditions
           # if our current binary is a subset of the @used_return_value_of
           # then don't overwrite it
@@ -61,8 +61,8 @@ module RailsBestPractices
               add_error "check '#{message}' return value or use '#{message}!'"
             end
           end
-          if node.sexp_type == :method_add_arg
-            @already_checked = node[1]
+          if node.node_type == :method_add_arg
+            @already_checked = node.children.first
           end
         end
       end
