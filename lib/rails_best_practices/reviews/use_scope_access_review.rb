@@ -36,18 +36,18 @@ module RailsBestPractices
       # and there is a redirect_to method call in the block body,
       # then it should be replaced by using scope access.
       def current_user_redirect?(node)
-        all_conditions =
-          if node.conditional_statement == node.conditional_statement.all_conditions
-            [node.conditional_statement]
-          else
-            node.conditional_statement.all_conditions
-          end
+        all_conditions = node.conditional_statement.all_conditions
         results =
           all_conditions.map do |condition_node|
             ['==', '!='].include?(condition_node.message.to_s) &&
               (current_user?(condition_node.argument) || current_user?(condition_node.receiver))
           end
-        results.any? { |result| result == true } && node.body.grep_node(message: 'redirect_to')
+        results.any? { |result| result == true } && redirect_to?(node.body)
+      end
+
+      # check if the body node itself or any of its descendants calls redirect_to.
+      def redirect_to?(body)
+        body.message.to_s == 'redirect_to' || !body.grep_node(message: 'redirect_to').nil?
       end
 
       # check a call node to see if it uses current_user, or current_user.id.

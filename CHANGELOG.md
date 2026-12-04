@@ -4,6 +4,7 @@
 
 * Migrate from Ripper/sexp_processor to Prism (code_analyzer 0.6.0)
 * Rename node API: `Sexp` is now `CodeAnalyzer::Node`, `sexp_type` is now `node_type`
+* Remove `CodeAnalyzer::Nil`, missing nodes and lookups return nil
 * Require Ruby >= 3.3
 * Parse inline disable comments with Prism
 

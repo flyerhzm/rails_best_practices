@@ -73,7 +73,7 @@ module RailsBestPractices
         return false unless node.receiver.node_type == :call
 
         variable_node = variable(node)
-        message_node = node.grep_node(receiver: variable_node.to_s).message
+        message_node = node.grep_node(receiver: variable_node.to_s)&.message
 
         is_model?(variable_node) && model_attribute?(variable_node, message_node.to_s) &&
           (QUERY_METHODS.include?(node.message.to_s) || compare_with_empty_string?(node))
