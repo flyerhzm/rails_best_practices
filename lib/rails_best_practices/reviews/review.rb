@@ -32,10 +32,10 @@ module RailsBestPractices
 
       # find variable in the call or field node.
       def variable(node)
-        while %i[call field method_add_arg method_add_block].include?(node.receiver.node_type)
+        while node.receiver && %i[call field method_add_arg method_add_block].include?(node.receiver.node_type)
           node = node.receiver
         end
-        return if %i[fcall hash].include?(node.receiver.node_type)
+        return if node.receiver.nil? || %i[fcall hash].include?(node.receiver.node_type)
 
         node.receiver
       end

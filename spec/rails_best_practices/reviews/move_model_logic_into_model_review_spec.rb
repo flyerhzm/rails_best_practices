@@ -31,6 +31,18 @@ module RailsBestPractices
         )
       end
 
+      it 'does not raise for a call chain starting with a receiverless call' do
+        content = <<-EOF
+        class PostsController < ApplicationController
+          def publish
+            build(1).post.publish
+          end
+        end
+        EOF
+        runner.review('app/controllers/posts_controller.rb', content)
+        expect(runner.errors.size).to eq(0)
+      end
+
       it 'does not move model logic into model with simple model calling' do
         content = <<-EOF
         class PostsController < ApplicationController

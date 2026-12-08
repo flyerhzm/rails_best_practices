@@ -97,6 +97,18 @@ module RailsBestPractices
         expect(runner.errors.size).to eq(0)
       end
 
+      it 'does not raise for a finder call without receiver' do
+        content = <<-EOF
+        class Post < ActiveRecord::Base
+          def all_active
+            find(:all, conditions: { is_spam: false })
+          end
+        end
+        EOF
+        runner.review('app/models/post.rb', content)
+        expect(runner.errors.size).to eq(0)
+      end
+
       it 'does not check ignored files' do
         runner = Core::Runner.new(reviews: described_class.new(ignored_files: %r{app/models/post\.rb}))
         content = <<-EOF

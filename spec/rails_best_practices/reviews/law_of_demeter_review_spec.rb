@@ -167,6 +167,18 @@ module RailsBestPractices
         expect(runner.errors.size).to eq(0)
       end
 
+      it 'does not raise for a call chain starting with a receiverless call' do
+        content = <<-EOF
+        class CommentsController < ApplicationController
+          def comment_url
+            build(1).question.path
+          end
+        end
+        EOF
+        runner.review('app/controllers/comments_controller.rb', content)
+        expect(runner.errors.size).to eq(0)
+      end
+
       it 'does not check ignored files' do
         runner =
           Core::Runner.new(

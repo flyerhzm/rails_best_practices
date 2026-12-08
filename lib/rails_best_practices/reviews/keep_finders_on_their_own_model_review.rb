@@ -44,7 +44,7 @@ module RailsBestPractices
       # and any of its arguments is a hash,
       # then it is the finder of other model.
       def other_finder?(node)
-        FINDERS.include?(node.children.first.message.to_s) && node.children.first.receiver.node_type == :call &&
+        FINDERS.include?(node.children.first.message.to_s) && node.children.first.receiver&.node_type == :call &&
           node.arguments.grep_nodes_count(node_type: :bare_assoc_hash) > 0
       end
     end

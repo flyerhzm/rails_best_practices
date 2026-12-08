@@ -1,5 +1,8 @@
 # Next Release
 
+* Fix NoMethodError on nil receivers in MoveCodeIntoControllerReview, KeepFindersOnTheirOwnModelReview and Review#variable
+* Fix beginless and endless range parsing with code_analyzer 0.7.2
+
 ## 1.25.0 (2026-12-04)
 
 * Migrate from Ripper/sexp_processor to Prism (code_analyzer 0.7.0)

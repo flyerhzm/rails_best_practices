@@ -43,6 +43,14 @@ module RailsBestPractices
         expect(runner.errors.size).to eq(0)
       end
 
+      it 'does not move code into controller for a call without receiver' do
+        content = <<-EOF
+        <%= link_to(@page.title, "/") %>
+        EOF
+        runner.review('app/views/pages/show.html.erb', content)
+        expect(runner.errors.size).to eq(0)
+      end
+
       it 'does not check ignored files' do
         runner = Core::Runner.new(reviews: described_class.new(ignored_files: %r{app/views/post}))
         content = <<-EOF

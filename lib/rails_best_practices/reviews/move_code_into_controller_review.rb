@@ -39,7 +39,7 @@ module RailsBestPractices
 
       # check if the node is a finder call node.
       def finder?(node)
-        node.receiver.const? && FINDERS.include?(node.message.to_s)
+        node.receiver&.const? && FINDERS.include?(node.message.to_s)
       end
     end
   end
