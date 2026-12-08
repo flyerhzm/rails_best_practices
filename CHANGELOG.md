@@ -1,4 +1,4 @@
-# Next Release
+## 1.25.1 (2026-12-08)
 
 * Fix NoMethodError on nil receivers in MoveCodeIntoControllerReview, KeepFindersOnTheirOwnModelReview and Review#variable
 * Fix beginless and endless range parsing with code_analyzer 0.7.2
