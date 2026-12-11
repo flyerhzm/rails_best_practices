@@ -42,7 +42,7 @@ module RailsBestPractices
           all_conditions = node.all_conditions
           # if our current binary is a subset of the @used_return_value_of
           # then don't overwrite it
-          already_included = @used_return_value_of && (all_conditions - @used_return_value_of).empty?
+          already_included = @used_return_value_of && (all_conditions - used_return_value_nodes).empty?
 
           @used_return_value_of = node.all_conditions unless already_included
         end
@@ -52,6 +52,12 @@ module RailsBestPractices
         return false unless @used_return_value_of
 
         (node == @used_return_value_of) || @used_return_value_of.include?(node)
+      end
+
+      # @used_return_value_of is either a list of conditions or a single assigned node,
+      # whose children are the values it uses.
+      def used_return_value_nodes
+        @used_return_value_of.is_a?(Array) ? @used_return_value_of : @used_return_value_of.children
       end
 
       def model_classnames

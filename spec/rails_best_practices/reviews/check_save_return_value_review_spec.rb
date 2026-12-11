@@ -37,6 +37,17 @@ module RailsBestPractices
           expect(runner.errors.size).to eq(0)
         end
 
+        it 'allows save return value used in || after an assignment' do
+          content = <<-EOF
+          def my_method
+            post = Post.new
+            post.save || raise('not saved')
+          end
+          EOF
+          runner.review('app/helpers/posts_helper.rb', content)
+          expect(runner.errors.size).to eq(0)
+        end
+
         it 'allows save return value used in if' do
           content = <<-EOF
           def my_method
