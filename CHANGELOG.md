@@ -1,3 +1,8 @@
+## 1.25.2 (2026-12-13)
+
+* Fix TypeError in check_save_return_value review
+* Fix NoMethodError on anonymous argument forwarding with code_analyzer 0.7.3
+
 ## 1.25.1 (2026-12-08)
 
 * Fix NoMethodError on nil receivers in MoveCodeIntoControllerReview, KeepFindersOnTheirOwnModelReview and Review#variable
