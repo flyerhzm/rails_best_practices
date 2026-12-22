@@ -19,6 +19,7 @@ module RailsBestPractices
     #        --with-git                   display git commit and username, only support html format
     #        --with-hg                    display hg commit and username, only support html format
     #        --template TEMPLATE          customize erb template
+    #        --load-plugins               load plugin reviews from the analyzed project (executes arbitrary Ruby; only use with trusted projects)
     #        --vendor                     include vendor files
     #        --spec                       include spec files
     #        --test                       include test files
@@ -89,6 +90,13 @@ module RailsBestPractices
 
         opts.on('--template TEMPLATE', 'customize erb template') do |template|
           options['template'] = template
+        end
+
+        opts.on(
+          '--load-plugins',
+          'load plugin reviews from the analyzed project (executes arbitrary Ruby; only use with trusted projects)'
+        ) do
+          options['plugins'] = true
         end
 
         opts.on('--output-file OUTPUT_FILE', 'output html file for the analyzing result') do |output_file|

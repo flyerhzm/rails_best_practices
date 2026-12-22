@@ -53,7 +53,7 @@ module RailsBestPractices
     def analyze
       Core::Runner.base_path = @path
       Core::Runner.config_path = @options['config']
-      @runner = Core::Runner.new
+      @runner = Core::Runner.new(plugins: @options['plugins'])
 
       analyze_source_codes
       analyze_vcs

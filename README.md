@@ -68,6 +68,7 @@ To see the full list of command-line options, run:
             --with-hg                    display hg commit and username, only support html format
             --with-git                   display git commit and username, only support html format
             --template TEMPLATE          customize erb template
+            --load-plugins               load plugin reviews from the analyzed project (executes arbitrary Ruby; only use with trusted projects)
             --output-file OUTPUT_FILE    output html file for the analyzing result
             --silent                     silent mode
             --vendor                     include vendor files

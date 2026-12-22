@@ -53,7 +53,7 @@ module RailsBestPractices
         @lexicals = lexicals.empty? ? checks_loader.load_lexicals : lexicals
         @prepares = prepares.empty? ? load_prepares : prepares
         @reviews = reviews.empty? ? checks_loader.load_reviews : reviews
-        load_plugin_reviews if reviews.empty?
+        load_plugin_reviews if reviews.empty? && options[:plugins]
 
         @lexical_checker ||= CodeAnalyzer::CheckingVisitor::Plain.new(checkers: @lexicals)
         @plain_prepare_checker ||=
