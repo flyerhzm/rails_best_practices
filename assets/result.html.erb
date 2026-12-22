@@ -114,31 +114,31 @@
           <tr class="<%= error.type.split(':').last %>">
             <td class='filename'>
               <% if @github %>
-                <a href='<%= @github_name %>/blob/<%= @last_commit_id %>/<%= error.short_filename %>#L<%= error.first_line_number %>' target='_blank'><%= error.short_filename %></a>
+                <a href='<%= @github_name %>/blob/<%= @last_commit_id %>/<%= CGI.escapeHTML(error.short_filename.to_s) %>#L<%= CGI.escapeHTML(error.first_line_number.to_s) %>' target='_blank'><%= CGI.escapeHTML(error.short_filename.to_s) %></a>
               <% elsif @atom %>
-                <a href='atom://core/open/file?filename=<%= File.expand_path(error.filename) %>&amp;line=<%= error.line_number %>'><%= error.short_filename %></a>
+                <a href='atom://core/open/file?filename=<%= CGI.escapeHTML(File.expand_path(error.filename).to_s) %>&amp;line=<%= CGI.escapeHTML(error.line_number.to_s) %>'><%= CGI.escapeHTML(error.short_filename.to_s) %></a>
               <% elsif @textmate %>
-                <a href='txmt://open/?url=file://<%= File.expand_path(error.filename) %>&amp;line=<%= error.line_number %>'><%= error.short_filename %></a>
+                <a href='txmt://open/?url=file://<%= CGI.escapeHTML(File.expand_path(error.filename).to_s) %>&amp;line=<%= CGI.escapeHTML(error.line_number.to_s) %>'><%= CGI.escapeHTML(error.short_filename.to_s) %></a>
               <% elsif @sublime %>
-                <a href='subl://open?url=file://<%= File.expand_path(error.filename) %>&amp;line=<%= error.line_number %>'><%= error.short_filename %></a>
+                <a href='subl://open?url=file://<%= CGI.escapeHTML(File.expand_path(error.filename).to_s) %>&amp;line=<%= CGI.escapeHTML(error.line_number.to_s) %>'><%= CGI.escapeHTML(error.short_filename.to_s) %></a>
               <% elsif @mvim %>
-                <a href='mvim://open/?url=file://<%= File.expand_path(error.filename) %>&amp;line=<%= error.line_number %>'><%= error.short_filename %></a>
+                <a href='mvim://open/?url=file://<%= CGI.escapeHTML(File.expand_path(error.filename).to_s) %>&amp;line=<%= CGI.escapeHTML(error.line_number.to_s) %>'><%= CGI.escapeHTML(error.short_filename.to_s) %></a>
               <% elsif @vscode %>
-                <a href='vscode://file/<%= File.expand_path(error.filename) %>:<%= error.line_number %>'><%= error.short_filename %></a>
+                <a href='vscode://file/<%= CGI.escapeHTML(File.expand_path(error.filename).to_s) %>:<%= CGI.escapeHTML(error.line_number.to_s) %>'><%= CGI.escapeHTML(error.short_filename.to_s) %></a>
               <% else %>
-                <%= error.short_filename %>
+                <%= CGI.escapeHTML(error.short_filename.to_s) %>
               <% end %>
             </td>
-            <td class='line'><%= error.line_number %></td>
+            <td class='line'><%= CGI.escapeHTML(error.line_number.to_s) %></td>
             <td class='message'>
               <a href='<%= CGI.escapeHTML(error.url.to_s) %>' target='_blank'><%= CGI.escapeHTML(error.message.to_s) %></a>
             </td>
             <% if @hg %>
-              <td class='hg_commit'><%= error.hg_commit %></td>
-              <td class='hg_usename'><%= error.hg_username %></td>
+              <td class='hg_commit'><%= CGI.escapeHTML(error.hg_commit.to_s) %></td>
+              <td class='hg_usename'><%= CGI.escapeHTML(error.hg_username.to_s) %></td>
             <% elsif @git %>
-              <td class='git_commit'><%= error.git_commit %></td>
-              <td class='git_usename'><%= error.git_username %></td>
+              <td class='git_commit'><%= CGI.escapeHTML(error.git_commit.to_s) %></td>
+              <td class='git_usename'><%= CGI.escapeHTML(error.git_username.to_s) %></td>
             <% end %>
           </tr>
         <% end %>
