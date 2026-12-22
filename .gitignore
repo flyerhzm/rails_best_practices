@@ -9,3 +9,4 @@ doc/**
 rails_best_practices_output.*
 coverage/
 .coveralls.yml
+.workbuddy/
