@@ -217,11 +217,13 @@ module RailsBestPractices
     # load git commit and git username info.
     def load_git_info
       git_progressbar = ProgressBar.create(title: 'Git Info', total: errors.size) if display_bar?
-      start = @runner.class.base_path =~ %r{/$} ? @runner.class.base_path.size : @runner.class.base_path.size + 1
+      base_path = @runner.class.base_path
+      start = base_path =~ %r{/$} ? base_path.size : base_path.size + 1
       errors.each do |error|
-        info_command = "cd #{@runner.class.base_path}"
-        info_command += " && git blame -L #{error.line_number.split(',').first},+1 #{error.filename[start..-1]}"
-        git_info = system(info_command)
+        filename = error.filename[start..-1]
+        line_number = error.line_number.split(',').first.to_s
+        git_info, _status =
+          Open3.capture2('git', 'blame', '-L', "#{line_number},+1", '--', filename, chdir: base_path)
         unless git_info == ''
           git_commit, git_username = git_info.split(/\d{4}-\d{2}-\d{2}/).first.split('(')
           error.git_commit = git_commit.split(' ').first.strip
