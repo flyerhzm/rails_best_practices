@@ -358,7 +358,7 @@ module RailsBestPractices
         def self.included(base)
           base.class_eval do
             def except_methods
-              @except_methods + internal_except_methods
+              Array(@except_methods) + internal_except_methods
             end
 
             # check if the method is in the except methods list.

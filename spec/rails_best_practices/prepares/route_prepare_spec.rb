@@ -569,6 +569,38 @@ module RailsBestPractices
         routes = Prepares.routes
         expect(routes.size).to eq(0)
       end
+
+      it 'skips interpolated routes in a loop and keeps parsing following routes' do
+        content = <<-EOF
+        RailsBestPracticesCom::Application.routes.draw do
+          namespace :webhooks do
+            %w[receive status].each do |action|
+              post "events/:token/\#{action}" => "events#\#{action}"
+            end
+          end
+          resources :posts, only: [] do
+            member do
+              post :publish
+            end
+          end
+        end
+        EOF
+        runner.prepare('config/routes.rb', content)
+        routes = Prepares.routes
+        expect(routes.map(&:to_s)).to eq(['PostsController#publish'])
+      end
+
+      it 'skips interpolated routes without affecting subsequent routes' do
+        content = <<-EOF
+        RailsBestPracticesCom::Application.routes.draw do
+          get "/posts/\#{action}", to: "posts#\#{action}"
+          get "/login", to: "sessions#new"
+        end
+        EOF
+        runner.prepare('config/routes.rb', content)
+        routes = Prepares.routes
+        expect(routes.map(&:to_s)).to eq(['SessionsController#new'])
+      end
     end
   end
 end

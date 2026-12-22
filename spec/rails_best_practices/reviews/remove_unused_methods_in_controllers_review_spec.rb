@@ -265,6 +265,30 @@ module RailsBestPractices
           runner.after_review
           expect(runner.errors.size).to eq(0)
         end
+
+        it 'defaults except_methods to an empty array' do
+          default_runner =
+            Core::Runner.new(
+              prepares: [Prepares::ControllerPrepare.new, Prepares::RoutePrepare.new],
+              reviews: described_class.new
+            )
+          content = <<-EOF
+          RailsBestPracticesCom::Application.routes.draw do
+          end
+          EOF
+          default_runner.prepare('config/routes.rb', content)
+          controller_content = <<-EOF
+          class PostsController < ApplicationController
+            def unused; end
+          end
+          EOF
+          default_runner.prepare('app/controllers/posts_controller.rb', controller_content)
+          default_runner.review('app/controllers/posts_controller.rb', controller_content)
+          default_runner.after_review
+          expect(default_runner.errors.map(&:to_s)).to eq([
+            'app/controllers/posts_controller.rb:2 - remove unused methods (PostsController#unused)'
+          ])
+        end
       end
 
       context 'assignment' do
@@ -492,6 +516,33 @@ module RailsBestPractices
         runner.review('app/controllers/admin/users_controller.rb', users_controller_content)
         runner.after_review
         expect(runner.errors.size).to eq(0)
+      end
+
+      it 'does not report actions after an interpolated route loop as unused' do
+        route_content = <<-EOF
+        RailsBestPracticesCom::Application.routes.draw do
+          namespace :webhooks do
+            %w[receive status].each do |action|
+              post "events/:token/\#{action}" => "events#\#{action}"
+            end
+          end
+          resources :posts, only: [] do
+            member do
+              post :publish
+            end
+          end
+        end
+        EOF
+        runner.prepare('config/routes.rb', route_content)
+        controller_content = <<-EOF
+        class PostsController < ApplicationController
+          def publish; end
+        end
+        EOF
+        runner.prepare('app/controllers/posts_controller.rb', controller_content)
+        runner.review('app/controllers/posts_controller.rb', controller_content)
+        runner.after_review
+        expect(runner.errors).to be_empty
       end
 
       it 'does not check ignored files' do
