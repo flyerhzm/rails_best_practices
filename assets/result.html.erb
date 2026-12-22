@@ -131,7 +131,7 @@
             </td>
             <td class='line'><%= error.line_number %></td>
             <td class='message'>
-              <a href='<%= error.url %>' target='_blank'><%= error.message %></a>
+              <a href='<%= CGI.escapeHTML(error.url.to_s) %>' target='_blank'><%= CGI.escapeHTML(error.message.to_s) %></a>
             </td>
             <% if @hg %>
               <td class='hg_commit'><%= error.hg_commit %></td>
