@@ -2,6 +2,7 @@
 
 require 'fileutils'
 require 'json'
+require 'open3'
 require 'ruby-progressbar'
 
 module RailsBestPractices
@@ -197,11 +198,12 @@ module RailsBestPractices
     # load hg commit and hg username info.
     def load_hg_info
       hg_progressbar = ProgressBar.create(title: 'Hg Info', total: errors.size) if display_bar?
+      base_path = @runner.class.base_path
       errors.each do |error|
-        info_command = "cd #{@runner.class.base_path}"
-        info_command += " && hg blame -lvcu #{error.filename[@runner.class.base_path.size..-1].gsub(%r{^/}, '')}"
-        info_command += " | sed -n /:#{error.line_number.split(',').first}:/p"
-        hg_info = system(info_command)
+        filename = error.filename[base_path.size..-1].gsub(%r{^/}, '')
+        line_number = error.line_number.split(',').first.to_s
+        hg_output, _status = Open3.capture2('hg', 'blame', '-lvcu', '--', filename, chdir: base_path)
+        hg_info = hg_output.lines.find { |line| line.include?(":#{line_number}:") }.to_s
         unless hg_info == ''
           hg_commit_username = hg_info.split(':')[0].strip
           error.hg_username = hg_commit_username.split(/\ /)[0..-2].join(' ')
