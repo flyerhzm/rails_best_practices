@@ -1,3 +1,10 @@
+## 1.25.3 (2026-12-23)
+
+* Fix OS command injection via repo-controlled filenames in `load_hg_info` and `load_git_info` (`--with-hg` / `--with-git`)
+* Disable automatic plugin review loading from analyzed projects and add `--load-plugins` opt-in
+* Escape error messages and filenames in generated HTML reports to prevent stored XSS
+* Use `Open3.capture2` for `git rev-parse` in HTML report generation
+
 ## 1.25.2 (2026-12-13)
 
 * Fix TypeError in check_save_return_value review
