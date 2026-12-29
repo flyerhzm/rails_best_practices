@@ -81,7 +81,7 @@ module RailsBestPractices
 
       # check if the receiver is one of the models.
       def is_model?(variable_node)
-        return false if variable_node.const?
+        return false if variable_node.nil? || variable_node.const?
 
         class_name = variable_node.to_s.sub(/^@/, '').classify
         models.include?(class_name)
