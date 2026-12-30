@@ -109,6 +109,31 @@ module RailsBestPractices
           expect(runner.errors.size).to eq(0)
         end
 
+        it 'does not raise for a command with a double splat' do
+          content = <<-EOF
+          class Post < ActiveRecord::Base
+            def fetch(**options)
+              get position, **options
+            end
+            private
+            def position; end
+            def get(position, **options); end
+          end
+          EOF
+          runner.prepare('app/models/post.rb', content)
+          runner.review('app/models/post.rb', content)
+          content = <<-EOF
+          class PostsController < ApplicationController
+            def get
+              Post.new.fetch
+            end
+          end
+          EOF
+          runner.review('app/controllers/posts_controller.rb', content)
+          runner.after_review
+          expect(runner.errors.size).to eq(0)
+        end
+
         it 'does not remove unused method with call' do
           content = <<-EOF
           class Post < ActiveRecord::Base

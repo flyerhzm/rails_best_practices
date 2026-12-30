@@ -295,7 +295,7 @@ module RailsBestPractices
             private
 
             def mark_used(method_node)
-              return if method_node == :call
+              return if method_node.nil? || method_node == :call
 
               if method_node.is_a?(String)
                 method_name = method_node

@@ -229,6 +229,16 @@ module RailsBestPractices
         expect { runner.review('app/models/users_controller.rb', content) }.not_to raise_error
       end
 
+      it 'does not raise for a call chain starting with a receiverless call' do
+        content = <<-EOF
+        <% if find_user(1).login.blank? %>
+          <%= link_to 'login', new_session_path %>
+        <% end %>
+        EOF
+        runner.review('app/views/users/show.html.erb', content)
+        expect(runner.errors.size).to eq(0)
+      end
+
       it 'does not check ignored files' do
         runner =
           Core::Runner.new(

@@ -145,6 +145,22 @@ module RailsBestPractices
           expect(runner.errors.size).to eq(0)
         end
 
+        it 'does not raise for before_action with a double splat' do
+          content = <<-EOF
+          class PostsController < ApplicationController
+            def self.load_post_for(**options)
+              before_action :load_post, **options
+            end
+            private
+            def load_post; end
+          end
+          EOF
+          runner.prepare('app/controllers/posts_controller.rb', content)
+          runner.review('app/controllers/posts_controller.rb', content)
+          runner.after_review
+          expect(runner.errors.size).to eq(0)
+        end
+
         it 'does not remove unused methods for layout' do
           content = <<-EOF
           RailsBestPracticesCom::Application.routes.draw do
